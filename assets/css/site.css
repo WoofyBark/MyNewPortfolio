@@ -942,3 +942,119 @@ p {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* =========================================
+   PAGE-SPECIFIC COMPONENTS (ABOUT / FRIENDS / ACTIVITY)
+   ========================================= */
+
+.friends-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.friends-heading h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.friends-count, .connection-status, .spotify-connection {
+    color: var(--text-subtle);
+    font-size: .82rem;
+}
+.friends-section { padding-bottom: 45px; }
+.more-coming {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 35px auto 0;
+    padding: 26px 20px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-medium);
+    text-align: center;
+}
+.more-coming-icon { color: var(--purple); font-size: 1.8rem; }
+.more-coming p { color: var(--text); font-weight: 650; }
+.more-coming-subtitle { color: var(--text-subtle); font-size: .82rem; }
+
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, .8fr);
+    gap: 22px;
+    align-items: start;
+    padding-bottom: 50px;
+}
+.about-main { padding: clamp(24px, 4vw, 42px); }
+.about-avatar {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 26px;
+    border: 1px solid rgba(184,160,255,.25);
+    border-radius: 24px;
+    background: rgba(184,160,255,.08);
+    font-size: 2.5rem;
+}
+.about-main h2 { margin: 0 0 20px; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+.about-main p + p { margin-top: 14px; }
+.about-details { display: grid; gap: 16px; }
+.detail-card { padding: 22px; }
+.detail-icon { display: inline-block; margin-bottom: 12px; font-size: 1.5rem; }
+.detail-card h3 { margin-bottom: 8px; font-size: 1.08rem; }
+.detail-card p { font-size: .9rem; }
+
+.activity-grid { align-items: stretch; padding-bottom: 22px; }
+.activity-card { min-width: 0; }
+.activity-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 25px; }
+.activity-card-header h3 { margin: 0 0 4px; }
+.activity-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface-hover);
+    color: var(--purple);
+    font-size: 1.4rem;
+}
+.spotify-icon { color: #7ed8a4; }
+.discord-profile { display: flex; align-items: center; gap: 15px; min-width: 0; }
+.activity-avatar {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    border: 2px solid rgba(184,160,255,.25);
+    border-radius: 20px;
+    object-fit: cover;
+}
+.discord-profile h4 { font-size: 1rem; overflow-wrap: anywhere; }
+.discord-profile p { font-size: .85rem; }
+.custom-status, .activity-content, .spotify-content {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(0,0,0,.12);
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+.activity-divider { height: 1px; margin: 22px 0; background: var(--border); }
+.activity-label { color: var(--text-subtle); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.activity-content { margin-top: 10px; }
+.spotify-placeholder { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.spotify-placeholder > span { color: #7ed8a4; font-size: 2rem; }
+.spotify-placeholder p { font-size: .88rem; }
+.activity-footnote { margin: 10px 0 50px; font-size: .8rem; }
+
+@media (max-width: 760px) {
+    .about-layout { grid-template-columns: 1fr; }
+    .about-details { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .activity-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+    .dock { gap: 2px; }
+    .dock-item { width: 42px; height: 44px; }
+    .dock-icon { font-size: 1.35rem; }
+    .activity-card { padding: 19px; }
+}
