@@ -1103,3 +1103,8 @@ p {
 .activity-footnote{max-width:680px;margin:18px auto 50px;text-align:center;color:var(--text-subtle);font-size:.75rem}
 @media(max-width:600px){.dock-item{width:58px;height:47px}.dock-label{font-size:.62rem}.activity-grid{grid-template-columns:1fr}.activity-page .page-container{width:min(90%,680px)}.activity-card{padding:20px}.spotify-content{min-height:140px}}
 @media(prefers-reduced-motion:reduce){.dock-item{transition:none}}
+
+/* Avoid expensive full-page motion on content navigation. */
+.js-enabled body{animation:none!important}
+.dock{animation:none!important}
+body::before,body::after{animation:none!important}
