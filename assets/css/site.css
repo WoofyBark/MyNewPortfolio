@@ -1058,3 +1058,48 @@ p {
     .dock-icon { font-size: 1.35rem; }
     .activity-card { padding: 19px; }
 }
+
+/* Refined navigation + activity surfaces */
+.dock{gap:4px;padding:8px 10px;min-height:64px;border-radius:20px;background:rgba(18,19,29,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 36px rgba(0,0,0,.28)}
+.dock-item{width:72px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:13px;color:var(--text-subtle);transition:background 140ms ease,color 140ms ease,transform 140ms ease}
+.dock-icon{width:21px;height:21px;display:grid;place-items:center;font-size:0}
+.dock-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock-label{font-size:.66rem;font-weight:600;line-height:1.15;letter-spacing:.01em}
+.dock-item:hover{transform:translateY(-1px);background:rgba(255,255,255,.06);color:var(--text)}
+.dock-item.active{background:rgba(184,160,255,.13);color:var(--purple)}
+.dock-item:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.activity-page .page-container{max-width:1050px}
+.activity-page .page-header{margin-bottom:38px}
+.activity-page .page-eyebrow{display:flex;align-items:center;gap:9px}
+.live-indicator{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ed8a4;box-shadow:0 0 0 4px rgba(126,216,164,.1)}
+.activity-page .page-header h1{font-size:clamp(2.5rem,7vw,4.6rem);letter-spacing:-.055em}
+.activity-page .page-description{max-width:560px}
+.activity-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding-bottom:12px}
+.activity-card{padding:clamp(20px,3vw,30px);border:1px solid rgba(255,255,255,.075);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.activity-card-header{gap:13px;margin-bottom:22px}
+.activity-icon{flex-basis:42px;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.035)}
+.activity-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.activity-card-header h3{font-size:1.08rem;letter-spacing:-.025em}
+.connection-status,.spotify-connection{display:inline-flex;align-items:center;gap:6px;font-size:.76rem}
+.discord-profile{gap:13px;padding:14px;border:1px solid var(--border);border-radius:16px;background:rgba(0,0,0,.12)}
+.activity-avatar{width:54px;height:54px;flex-basis:54px;border-radius:16px}
+.discord-profile h4,.spotify-track-information h4{font-size:.96rem;font-weight:700}
+.discord-profile p{font-size:.8rem;margin-top:2px}
+.custom-status,.activity-content,.spotify-content{margin-top:12px;padding:15px;border-radius:15px;background:rgba(0,0,0,.14);font-size:.88rem}
+.activity-divider{margin:20px 0}
+.activity-label{font-size:.68rem;letter-spacing:.1em}
+.activity-content{min-height:68px;display:grid;align-content:center;gap:5px}
+.activity-content strong{color:var(--text);font-size:.92rem}
+.activity-content p{font-size:.82rem}
+.spotify-content{min-height:185px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.spotify-track{display:flex;align-items:center;gap:14px;min-width:0}
+.spotify-cover{width:76px;height:76px;flex:0 0 76px;border-radius:12px;object-fit:cover;background:var(--surface)}
+.spotify-track-information{min-width:0}
+.spotify-track-information h4,.spotify-track-information p{overflow-wrap:anywhere}
+.spotify-track-information p{font-size:.8rem;margin-top:3px}
+.spotify-album{color:var(--text-subtle)!important;font-size:.74rem!important}
+.spotify-open-link{align-self:flex-start;color:var(--aqua);font-size:.8rem;font-weight:650}
+.spotify-placeholder{gap:10px}
+.activity-footnote{max-width:680px;margin:18px auto 50px;text-align:center;color:var(--text-subtle);font-size:.75rem}
+@media(max-width:600px){.dock-item{width:58px;height:47px}.dock-label{font-size:.62rem}.activity-grid{grid-template-columns:1fr}.activity-page .page-container{width:min(90%,680px)}.activity-card{padding:20px}.spotify-content{min-height:140px}}
+@media(prefers-reduced-motion:reduce){.dock-item{transition:none}}
