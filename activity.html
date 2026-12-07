@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10111b">
+
+    <meta name="description" content="See what WoofyBark is up to on Discord and Spotify.">
+
+    <title>Activity — WoofyBark</title>
+
+    <link rel="stylesheet" href="assets/css/site.css">
+
+    <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/activity.js" defer></script>
+</head>
+
+<body>
+
+    <main class="page-container">
+
+        <header class="page-header">
+            <span class="page-eyebrow">Currently on the internet</span>
+
+            <h1>My <span class="gradient-text">Activity.</span></h1>
+
+            <p class="page-description">
+                A live little window into what I'm doing.
+                Discord presence and Spotify activity appear here when available.
+            </p>
+        </header>
+
+        <section class="activity-grid">
+
+            <article class="activity-card glass-card">
+
+                <div class="activity-card-header">
+                    <span class="activity-icon">◉</span>
+
+                    <div>
+                        <h3>Discord Presence</h3>
+                        <span id="connection-status" class="connection-status">
+                            Connecting...
+                        </span>
+                    </div>
+                </div>
+
+                <div class="discord-profile">
+                    <img
+                        id="discord-avatar"
+                        class="activity-avatar"
+                        src="https://cdn.discordapp.com/embed/avatars/0.png"
+                        alt="Discord profile picture"
+                    >
+
+                    <div>
+                        <h4 id="discord-name">WoofyBark</h4>
+                        <p id="discord-status">Waiting for presence...</p>
+                    </div>
+                </div>
+
+                <div id="discord-custom-status" class="custom-status">
+                    No custom status available
+                </div>
+
+                <div class="activity-divider"></div>
+
+                <div class="activity-label">Current Discord activity</div>
+
+                <div id="discord-activity" class="activity-content">
+                    Nothing currently detected.
+                </div>
+
+            </article>
+
+
+            <article class="activity-card glass-card">
+
+                <div class="activity-card-header">
+                    <span class="activity-icon spotify-icon">♫</span>
+
+                    <div>
+                        <h3>Spotify</h3>
+                        <span id="spotify-status" class="spotify-connection">
+                            Waiting for activity...
+                        </span>
+                    </div>
+                </div>
+
+                <div id="spotify-content" class="spotify-content">
+
+                    <div class="spotify-placeholder">
+                        <span>♫</span>
+                        <p>Not currently listening to Spotify.</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <p class="activity-footnote">
+            Presence is provided by Lanyard and depends on Discord availability
+            and your privacy settings.
+        </p>
+
+    </main>
+
+
+    <nav class="dock" aria-label="Main navigation">
+
+        <a href="index.html" class="dock-item"
+           aria-label="Home" title="Home">
+            <span class="dock-icon">⌂</span>
+        </a>
+
+        <a href="about.html" class="dock-item"
+           aria-label="About Me" title="About Me">
+            <span class="dock-icon">☺</span>
+        </a>
+
+        <a href="friends.html" class="dock-item"
+           aria-label="SocialCircle" title="SocialCircle">
+            <span class="dock-icon">♧</span>
+        </a>
+
+        <a href="activity.html" class="dock-item active"
+           aria-label="Activity" aria-current="page" title="Activity">
+            <span class="dock-icon">◉</span>
+        </a>
+
+        <a href="https://github.com/WoofyBark/MyNewPortfolio"
+           class="dock-item"
+           aria-label="Source Code"
+           title="Source Code"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="dock-icon">⌘</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>
