@@ -113,56 +113,44 @@ async function fetchFriend(id) {
 async function loadFriends() {
     if (!friendsGrid || refreshInProgress) return;
     refreshInProgress = true;
-    if (refreshButton) { refreshButton.disabled = true; refreshButton.textContent = "Refreshing…"; }
+    if (refreshButton) {
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Refreshing…";
+    }
 
     try {
-        const response = await fetch(FRIENDS_CONFIG_URL, {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error("Could not load friends.json");
-        }
-
+        const response = await fetch(FRIENDS_CONFIG_URL, { cache: "no-cache" });
+        if (!response.ok) throw new Error("Could not load friends.json");
         const config = await response.json();
+        if (!Array.isArray(config.friends)) throw new Error("Invalid friends.json format");
 
-        if (!Array.isArray(config.friends)) {
-            throw new Error("Invalid friends.json format");
-        }
-
-        const friends = await Promise.all(
-            config.friends.map(friend => fetchFriend(friend.id))
-        );
-
+        const friends = await Promise.all(config.friends.map(friend => fetchFriend(friend.id)));
         const fragment = document.createDocumentFragment();
-
-        friends.forEach(friend => {
-            fragment.appendChild(createFriendCard(friend));
-        });
+        friends.forEach(friend => fragment.appendChild(createFriendCard(friend)));
+        friendsGrid.replaceChildren(fragment);
 
         if (friendsCount) {
-            friendsCount.textContent =
-                `${friends.length} ${friends.length === 1 ? "friend" : "friends"}`;
+            friendsCount.textContent = `${friends.length} ${friends.length === 1 ? "friend" : "friends"}`;
         }
-
     } catch (error) {
         console.error("SocialCircle error:", error);
-
         friendsGrid.replaceChildren();
-
         const errorMessage = document.createElement("div");
         errorMessage.className = "empty-state";
-        errorMessage.textContent =
-            "Couldn't load the SocialCircle. Please try again later.";
-
+        errorMessage.textContent = "Couldn't load the SocialCircle. Please try again.";
         friendsGrid.appendChild(errorMessage);
-
-        if (friendsCount) {
-            friendsCount.textContent = "Unavailable";
+        if (friendsCount) friendsCount.textContent = "Unavailable";
+    } finally {
+        refreshInProgress = false;
+        if (refreshButton) {
+            refreshButton.disabled = false;
+            refreshButton.textContent = "Refresh status";
         }
     }
 }
 
+if (refreshButton) refreshButton.addEventListener("click", loadFriends);
+
 loadFriends();
 
-setInterval(loadFriends, FRIEND_REFRESH_INTERVAL);
+setInterval(loadFriends, FRIEND_REFRESH_INTERVAL * 2);
