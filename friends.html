@@ -19,13 +19,12 @@
     <main class="page-container">
 
         <header class="page-header">
-            <span class="page-eyebrow">The people I know</span>
+            <span class="page-eyebrow">Good people, good company</span>
 
             <h1>My <span class="gradient-text">SocialCircle.</span></h1>
 
             <p class="page-description">
-                A little collection of the lovely people who occupy
-                my corner of the internet.
+                Friends and familiar faces from my corner of the internet.
             </p>
         </header>
 
@@ -34,12 +33,14 @@
             <div class="friends-heading">
                 <h2>Friends</h2>
 
-                <span id="friends-count" class="friends-count">
+                <span id="friends-count" class="friends-count" aria-live="polite">
                     Loading...
                 </span>
             </div>
 
-            <div id="friends-grid" class="profile-grid">
+            <button id="friends-refresh" class="refresh-button" type="button">Refresh status</button>
+
+            <div id="friends-grid" class="profile-grid" aria-live="polite">
 
                 <div class="loading-state">
                     <div class="loading-spinner"></div>
