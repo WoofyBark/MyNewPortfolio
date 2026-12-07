@@ -85,28 +85,6 @@ initialiseNavigation();
 
 
 /* =========================================
-   DOCK KEYBOARD INTERACTION
-   ========================================= */
-
-function initialiseDockAccessibility() {
-    const dockItems = document.querySelectorAll(".dock-item");
-
-    dockItems.forEach((item) => {
-        item.addEventListener("keydown", (event) => {
-            if (event.key !== "Enter" && event.key !== " ") {
-                return;
-            }
-
-            event.preventDefault();
-            item.click();
-        });
-    });
-}
-
-initialiseDockAccessibility();
-
-
-/* =========================================
    EXTERNAL LINK SAFETY
    ========================================= */
 
@@ -138,3 +116,25 @@ console.info(
 console.info(
     "Welcome to my dog bed of the web! 🐾"
 );
+
+
+/* =========================================
+   INTENT-BASED PAGE PREFETCH
+   ========================================= */
+
+const prefetchedPages = new Set();
+function prefetchPage(link) {
+    if (!link || link.target === "_blank" || link.origin !== window.location.origin) return;
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin || url.pathname === window.location.pathname || prefetchedPages.has(url.href)) return;
+    prefetchedPages.add(url.href);
+    const hint = document.createElement("link");
+    hint.rel = "prefetch";
+    hint.href = url.href;
+    hint.as = "document";
+    document.head.appendChild(hint);
+}
+document.querySelectorAll('a[href$=".html"]').forEach(link => {
+    link.addEventListener("pointerenter", () => prefetchPage(link), { once: true, passive: true });
+    link.addEventListener("focus", () => prefetchPage(link), { once: true });
+});
