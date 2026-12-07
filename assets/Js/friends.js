@@ -7,10 +7,12 @@
 
 const FRIENDS_CONFIG_URL = "data/friends.json";
 const LANYARD_API = "https://api.lanyard.rest/v1/users/";
-const FRIEND_REFRESH_INTERVAL = 60_000;
+const FRIEND_REFRESH_INTERVAL = 60_000; // refresh every two minutes; manual refresh remains available
 
 const friendsGrid = document.getElementById("friends-grid");
 const friendsCount = document.getElementById("friends-count");
+const refreshButton = document.getElementById("friends-refresh");
+let refreshInProgress = false;
 
 const statusLabels = {
     online: "Online",
@@ -109,7 +111,9 @@ async function fetchFriend(id) {
 }
 
 async function loadFriends() {
-    if (!friendsGrid) return;
+    if (!friendsGrid || refreshInProgress) return;
+    refreshInProgress = true;
+    if (refreshButton) { refreshButton.disabled = true; refreshButton.textContent = "Refreshing…"; }
 
     try {
         const response = await fetch(FRIENDS_CONFIG_URL, {
@@ -130,10 +134,10 @@ async function loadFriends() {
             config.friends.map(friend => fetchFriend(friend.id))
         );
 
-        friendsGrid.replaceChildren();
+        const fragment = document.createDocumentFragment();
 
         friends.forEach(friend => {
-            friendsGrid.appendChild(createFriendCard(friend));
+            fragment.appendChild(createFriendCard(friend));
         });
 
         if (friendsCount) {
@@ -144,7 +148,7 @@ async function loadFriends() {
     } catch (error) {
         console.error("SocialCircle error:", error);
 
-        friendsGrid.innerHTML = "";
+        friendsGrid.replaceChildren();
 
         const errorMessage = document.createElement("div");
         errorMessage.className = "empty-state";
