@@ -16,14 +16,14 @@
     <script src="assets/Js/activity.js" defer></script>
 </head>
 
-<body>
+<body class="activity-page">
 
     <main class="page-container">
 
         <header class="page-header">
-            <span class="page-eyebrow">Currently on the internet</span>
+            <span class="page-eyebrow"><span class="live-indicator" aria-hidden="true"></span> Live presence</span>
 
-            <h1>My <span class="gradient-text">Activity.</span></h1>
+            <h1>Now <span class="gradient-text">playing.</span></h1>
 
             <p class="page-description">
                 A live little window into what I'm doing.
@@ -31,12 +31,12 @@
             </p>
         </header>
 
-        <section class="activity-grid">
+        <section class="activity-grid" aria-label="Live activity">
 
             <article class="activity-card glass-card">
 
                 <div class="activity-card-header">
-                    <span class="activity-icon">◉</span>
+                    <span class="activity-icon discord-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5A15 15 0 0 1 9 5l.5 1a10 10 0 0 1 5 0l.5-1a15 15 0 0 1 4 1.5c1.2 2 2 4.2 2 6.5-1.5 1.8-3.2 2.8-5 3.5l-1-1.5M9 15l-1 1.5c-1.8-.7-3.5-1.7-5-3.5 0-2.3.8-4.5 2-6.5M9 11h.01M15 11h.01"/></svg></span>
 
                     <div>
                         <h3>Discord Presence</h3>
@@ -51,7 +51,7 @@
                         id="discord-avatar"
                         class="activity-avatar"
                         src="https://cdn.discordapp.com/embed/avatars/0.png"
-                        alt="Discord profile picture"
+                        alt="Discord avatar" loading="lazy"
                     >
 
                     <div>
@@ -60,7 +60,7 @@
                     </div>
                 </div>
 
-                <div id="discord-custom-status" class="custom-status">
+                <div id="discord-custom-status" class="custom-status" aria-live="polite">
                     No custom status available
                 </div>
 
@@ -68,7 +68,7 @@
 
                 <div class="activity-label">Current Discord activity</div>
 
-                <div id="discord-activity" class="activity-content">
+                <div id="discord-activity" class="activity-content" aria-live="polite">
                     Nothing currently detected.
                 </div>
 
@@ -78,7 +78,7 @@
             <article class="activity-card glass-card">
 
                 <div class="activity-card-header">
-                    <span class="activity-icon spotify-icon">♫</span>
+                    <span class="activity-icon spotify-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9c5-1.5 10.5-.8 15 2M5 13c4-1.1 8.5-.5 12 1.5M6 17c3-.7 6-.3 8.5 1"/></svg></span>
 
                     <div>
                         <h3>Spotify</h3>
@@ -88,7 +88,7 @@
                     </div>
                 </div>
 
-                <div id="spotify-content" class="spotify-content">
+                <div id="spotify-content" class="spotify-content" aria-live="polite">
 
                     <div class="spotify-placeholder">
                         <span>♫</span>
