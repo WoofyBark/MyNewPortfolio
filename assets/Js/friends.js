@@ -7,7 +7,7 @@
 
 const FRIENDS_CONFIG_URL = "data/friends.json";
 const LANYARD_API = "https://api.lanyard.rest/v1/users/";
-const FRIEND_REFRESH_INTERVAL = 60_000; // refresh every two minutes; manual refresh remains available
+const FRIEND_REFRESH_INTERVAL = 120_000; // refresh every two minutes; manual refresh remains available
 
 const friendsGrid = document.getElementById("friends-grid");
 const friendsCount = document.getElementById("friends-count");
@@ -153,4 +153,4 @@ if (refreshButton) refreshButton.addEventListener("click", loadFriends);
 
 loadFriends();
 
-setInterval(loadFriends, FRIEND_REFRESH_INTERVAL * 2);
+setInterval(loadFriends, FRIEND_REFRESH_INTERVAL);
