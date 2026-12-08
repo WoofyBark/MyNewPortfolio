@@ -1134,3 +1134,39 @@ body::before,body::after{filter:blur(90px);opacity:.075;animation:none!important
 @media(max-width:850px){.hero-decoration{opacity:.2}.about-layout{grid-template-columns:minmax(0,1fr)}.about-details{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-card{padding:17px}}
 @media(max-width:600px){.about-details{grid-template-columns:1fr}.detail-card{padding:19px}.hero-role{flex-wrap:wrap;line-height:1.5}.hero-footer{margin-top:34px}.refresh-button{width:100%}}
 @media(prefers-reduced-motion:reduce){.about-details .detail-card,.refresh-button{transition:none}}
+
+
+/* =========================================
+   PUPPY PERSONALITY PASS — restrained, not costume-y
+   ========================================= */
+:root {
+  --purple: #c4a7ff;
+  --purple-dark: #9270db;
+  --pink: #f2a9d3;
+  --aqua: #9bded4;
+  --paw-ink: rgba(196,167,255,.055);
+}
+body { background-image: radial-gradient(ellipse at 12% 18%, rgba(196,167,255,.075), transparent 34%), radial-gradient(ellipse at 88% 82%, rgba(242,169,211,.055), transparent 30%); }
+.page-eyebrow::before { content: "🐾"; margin-right: .55rem; opacity: .75; }
+.home-page .hero-label::before { content: "🐾"; margin-right: .55rem; }
+.hero-decoration .decoration-core { border-color: rgba(196,167,255,.22); }
+.dock-item:hover .dock-icon { color: var(--pink); }
+.dock-item.active .dock-icon { color: var(--purple); }
+.paw-note { color: var(--text-muted); font-size: .9rem; }
+
+/* Projects */
+.projects-toolbar { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:0 0 22px; flex-wrap:wrap; }
+.project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.project-card { min-width:0; border:1px solid var(--border); background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); border-radius:22px; padding:24px; display:flex; flex-direction:column; gap:14px; transition:transform var(--transition),border-color var(--transition),background var(--transition); }
+.project-card:hover { transform:translateY(-3px); border-color:rgba(196,167,255,.35); background:rgba(255,255,255,.065); }
+.project-topline { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--text-subtle); font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; }
+.project-mark { width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:rgba(196,167,255,.11);font-size:1.35rem; }
+.project-card h2 { font-size:1.28rem; letter-spacing:-.025em; }
+.project-card p { color:var(--text-muted); line-height:1.7; }
+.project-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:2px; }
+.project-tags span { font-size:.76rem; color:#d8cafa; border:1px solid rgba(196,167,255,.17); background:rgba(196,167,255,.055); border-radius:999px; padding:5px 9px; }
+.project-link { display:inline-flex; align-items:center; gap:8px; width:fit-content; color:var(--text); text-decoration:none; font-weight:600; margin-top:4px; }
+.project-link:hover { color:var(--pink); }
+.project-intro { max-width:680px; }
+.project-footnote { color:var(--text-subtle); font-size:.88rem; margin-top:22px; }
+@media(max-width:700px){.project-grid{grid-template-columns:1fr}.project-card{padding:20px}}
